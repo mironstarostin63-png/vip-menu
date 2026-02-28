@@ -1,1 +1,50 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VIP МЕНЮ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #c5a059; --bg: #0a0a0a; --card: #141414; }
+        body { margin: 0; padding: 0; background: var(--bg); color: white; font-family: 'Playfair Display', serif; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 600px; padding: 50px 20px; background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%); min-height: 100vh; box-sizing: border-box; }
+        .main-title { font-family: 'Cinzel', serif; font-size: 2.5rem; text-align: center; color: var(--gold); letter-spacing: 12px; margin-bottom: 60px; }
+        .dish-card { background: var(--card); border: 1px solid rgba(197, 160, 89, 0.3); margin-bottom: 25px; overflow: hidden; }
+        .dish-header { padding: 30px; cursor: pointer; display: flex; justify-content: center; font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--gold); letter-spacing: 5px; text-transform: uppercase; }
+        .sub-categories { max-height: 0; opacity: 0; transition: 0.6s ease; background: #0d0d0d; }
+        .dish-card.active .sub-categories { max-height: 5000px; opacity: 1; padding-bottom: 20px; }
+        .sub-item { padding: 25px 30px; border-top: 1px solid rgba(197, 160, 89, 0.15); }
+        .sub-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .sub-name { font-size: 1.2rem; color: #fff; font-weight: bold; }
+        .recipe-text { font-size: 0.95rem; color: #999; font-style: italic; line-height: 1.6; display: block; margin-top: 5px; }
+        .gold-check { width: 28px; height: 28px; border: 2px solid var(--gold); cursor: pointer; }
+        .selected .gold-check { background: var(--gold); }
+        .order-btn { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); width: 85%; max-width: 450px; background: var(--gold); color: black; border: none; padding: 22px; font-family: 'Cinzel'; font-weight: bold; letter-spacing: 5px; cursor: pointer; display: none; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <h1 class="main-title">VIP МЕНЮ</h1>
+    <div id="menu-list"></div>
+</div>
+<button id="submitBtn" class="order-btn" onclick="send()">Отправить заказ</button>
+<script>
+    emailjs.init("HnFVx9m2zPmPYKWiO");
+    const menuData = [
+        { name: "Шакшука", items: [{n: "Классическая", r: "Рецепт: Три яйца, томленые в соусе матбуха."}, {n: "С зеленью", r: "Рецепт: База из шпината и кинзы."}, {n: "С чеддером", r: "Рецепт: Запеченная под сыром чеддер."}]},
+        { name: "Десерты", items: [{n: "Банан", r: "Рецепт: В карамели."}, {n: "Шоколадное мороженое", r: "Рецепт: Сливки и темный шоколад."}]}
+    ];
+    const list = document.getElementById('menu-list');
+    menuData.forEach(dish => {
+        const card = document.createElement('div');
+        card.className = 'dish-card';
+        card.innerHTML = `<div class="dish-header" onclick="this.parentElement.classList.toggle('active')">${dish.name}</div><div class="sub-categories">${dish.items.map(i => `<div class="sub-item"><div class="sub-item-header"><span class="sub-name">${i.n}</span><div class="gold-check" onclick="this.parentElement.parentElement.classList.toggle('selected'); checkCart();"></div></div><span class="recipe-text">${i.r}</span></div>`).join('')}</div>`;
+        list.appendChild(card);
+    });
+    function checkCart() { document.getElementById('submitBtn').style.display = document.querySelectorAll('.selected').length > 0 ? 'block' : 'none'; }
+    function send() { alert("Заказ отправлен!"); location.reload(); }
+</script>
+</body>
+</html>
