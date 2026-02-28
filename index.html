@@ -74,7 +74,7 @@
     <div class="call-staff" onclick="call()">Вызвать персонал</div>
 </div>
 
-<button id="submitBtn" class="order-btn" onclick="sendOrder()">Отправить заказ</button>
+<button id="submitBtn" class="order-btn" onclick="send()">Отправить заказ</button>
 
 <script>
     emailjs.init("HnFVx9m2zPmPYKWiO");
@@ -116,7 +116,7 @@
             {n: "Шоколад", r: "Производство: Плитка темного бельгийского шоколада 72%. Только какао-масло и бобы сорта Криолло."},
             {n: "Шоколадное мороженое", r: "Рецепт: Сливочный пломбир с высоким содержанием темного шоколада и шоколадной крошкой внутри."},
             {n: "Bubble Gum мороженое", r: "Рецепт: Авторское мороженое со вкусом классической жевательной резинки и натуральными экстрактами ягод."},
-            {n: "Ванильное мороженое", r: "Рецепт: Нежный сливочный десерт с семенами мадагаскарской ванили."}
+            {n: "Ванильное мороженое", r: "Рецепт: Нежный сливочный десерт с семенами мадагаскарской ванили. Классика в лучшем исполнении."}
         ]}
     ];
 
@@ -133,7 +133,7 @@
                     <div class="sub-item">
                         <div class="sub-item-header">
                             <span class="sub-name">${item.n}</span>
-                            <div class="gold-check" onclick="toggleSelection('${item.n}', this)"></div>
+                            <div class="gold-check" onclick="toggle('${item.n}', this)"></div>
                         </div>
                         <span class="recipe-text">${item.r}</span>
                     </div>
@@ -143,14 +143,14 @@
         list.appendChild(card);
     });
 
-    function toggleSelection(name, el) {
+    function toggle(name, el) {
         const parent = el.closest('.sub-item');
         parent.classList.toggle('selected');
         cart.has(name) ? cart.delete(name) : cart.add(name);
         document.getElementById('submitBtn').style.display = cart.size > 0 ? 'block' : 'none';
     }
 
-    function sendOrder() {
+    function send() {
         emailjs.send("service_brsik8k", "template_vrunvtb", {
             title: "VIP ЗАКАЗ",
             message: Array.from(cart).join(", ")
